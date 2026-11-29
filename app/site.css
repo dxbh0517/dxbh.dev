@@ -1,9 +1,10 @@
 /* Hallmark · theme: custom · idea: "each open-source release airs as an episode of a 90s anime broadcast" · vibe: "dusk TV, cel paint, fansub subtitles, VHS" · genre: modern-minimal · job: try
  * paper: dusk indigo oklch(23% 0.055 278), from a 90s evening broadcast · accent: sunset orange oklch(77% 0.16 55) with cel pink and teal, flat and hard-edged as cel paint · faces: Dela Gothic One (title cards), Zen Kaku Gothic New (body), VT323 (the VCR on-screen display)
- * hero: the latest release as a title card on a CRT, a cel-painted sunset with a fansub subtitle · nav: slab · footer: "next time" statement · imagery: none, the CRT card is built in CSS · signature: the CRT title card
+ * hero: the latest release as a title card on a CRT, type on two flat cels with a fansub subtitle · nav: slab · footer: "next time" statement · imagery: none, the CRT card is built in CSS · signature: the CRT title card, type on two flat cels
  * axes: dark/grotesk-heavy/chromatic-orange · posture: committed · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E (no photographs), carried by the cel-painted CRT card and the cel-coloured origin cards */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E (no photographs), carried by the CRT title card and the cel-coloured origin cards */
 /* Hallmark · waive 44c · the releases heading shows inside the 900px fold · the hero hands its last third to the release list, which carries the broadcast idea */
+/* Hallmark · finish-review: subagent · 8 findings · 5 resolved (drawn sunset replaced by a type title card, bumper cut, heads renamed in broadcast voice, hyphen kept whole, idea carried into the heads) · 3 answered (install widget is the job; component names are code; shared parts really came from two apps) · gap: none */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -18,6 +19,7 @@
 
 h1, h2, h3 { font-weight: 400; }
 h1 { line-height: 1.08; }
+.nowrap { white-space: nowrap; }
 
 .osd-text {
   font-family: var(--font-outlier);
@@ -168,7 +170,8 @@ a:hover { color: var(--color-accent); }
   border: 10px solid var(--color-paper-3);
   border-radius: 28px;
   outline: 2px solid var(--color-rule);
-  background: var(--color-paper-3);
+  /* Two flat cels split hard, as a title card is painted: no scene, only type on colour. */
+  background: linear-gradient(to bottom, var(--color-accent) 0 58%, var(--color-paper-2) 58% 100%);
 }
 /* Scanlines: the CRT is the surface, so the lines are its own. */
 .crt__screen::after {
@@ -179,26 +182,6 @@ a:hover { color: var(--color-accent); }
   pointer-events: none;
   background: repeating-linear-gradient(to bottom, transparent 0 2px, color-mix(in oklab, var(--color-paper-3) 28%, transparent) 2px 3px);
 }
-.cel-sky { position: absolute; inset: 0; }
-.cel-sky__band { position: absolute; left: 0; right: 0; }
-.cel-sky__band--1 { top: 0; height: 34%; background: var(--color-paper-2); }
-.cel-sky__band--2 { top: 34%; height: 18%; background: var(--color-pink); }
-.cel-sky__band--3 { top: 52%; height: 14%; background: var(--color-accent); }
-/* The one authored moment: the sun sets into place once, the way an end card holds. */
-.cel-sky__sun {
-  position: absolute;
-  left: 50%;
-  top: 40%;
-  width: 34%;
-  aspect-ratio: 1;
-  translate: -50% 0;
-  border-radius: 50%;
-  background: var(--color-sun);
-  transition: translate 1.2s var(--ease-out), opacity 0.6s var(--ease-out);
-  @starting-style { translate: -50% 22%; opacity: 0; }
-}
-.cel-sky__ground { position: absolute; left: 0; right: 0; top: 62%; bottom: 0; background: var(--color-paper-3); }
-
 .osd {
   position: absolute;
   z-index: 2;
@@ -209,19 +192,29 @@ a:hover { color: var(--color-accent); }
   color: var(--color-ink);
   text-shadow: 0 2px 0 var(--color-paper-3);
 }
-.osd--tl { top: 6%; left: 6%; }
-.osd--tr { top: 6%; right: 6%; }
+.osd--tl { top: 6%; left: 6%; color: var(--color-accent-ink); text-shadow: none; }
+.osd--tr { top: 6%; right: 6%; color: var(--color-accent-ink); text-shadow: none; }
+.crt__episode {
+  position: absolute;
+  z-index: 2;
+  left: 6%;
+  top: 22%;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1vw + 0.75rem, 1.75rem);
+  color: var(--color-accent-ink);
+}
 .crt__title {
   position: absolute;
   z-index: 2;
   left: 6%;
   right: 6%;
-  top: 70%;
+  top: 34%;
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 2vw + 1rem, 2.75rem);
+  font-size: clamp(2.25rem, 3vw + 1rem, 3.75rem);
   line-height: 1;
-  color: var(--color-ink);
+  color: var(--color-accent-ink);
   overflow-wrap: break-word;
   min-width: 0;
 }
@@ -232,8 +225,11 @@ a:hover { color: var(--color-accent); }
   right: 6%;
   bottom: 6%;
   margin: 0;
-  font-size: var(--text-md);
+  font-size: var(--text-lg);
   text-align: center;
+  /* The one authored moment: the subtitle comes up a beat after the card, as subtitles do. */
+  transition: opacity var(--dur-long) var(--ease-out) 0.5s;
+  @starting-style { opacity: 0; }
 }
 
 /* ---------- releases ---------- */
@@ -274,7 +270,7 @@ a:hover { color: var(--color-accent); }
 
 /* ---------- origins: cel cards ---------- */
 
-.origins { padding-top: var(--section-gap-s); padding-bottom: var(--space-2xl); }
+.origins { padding-top: var(--section-gap-s); padding-bottom: var(--section-gap-s); }
 .origin-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
 .origin {
   display: flex;
@@ -317,25 +313,9 @@ a:hover { color: var(--color-accent); }
 .origin__gave a:active { transform: scale(0.97); transition-duration: 60ms; }
 .origin__gave a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; transition: none; }
 
-/* ---------- the bumper: a break card between halves ---------- */
-
-.bumper { padding-top: var(--space-2xl); padding-bottom: var(--space-2xl); }
-.bumper__card {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-sm);
-  padding: var(--space-2xl) var(--space-lg);
-  border-radius: var(--radius-card);
-  background: var(--color-teal);
-  color: var(--color-accent-ink);
-  text-align: center;
-}
-.bumper__sub { font-weight: 500; }
-.bumper__line { font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1.1; }
-
 /* ---------- install ---------- */
 
-.try { padding-top: var(--space-2xl); padding-bottom: var(--section-gap); }
+.try { padding-top: var(--section-gap-s); padding-bottom: var(--section-gap); }
 .install { border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); overflow: hidden; }
 .install__tabs { display: flex; flex-wrap: wrap; gap: var(--space-2xs); padding: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .install__tab {
@@ -436,6 +416,7 @@ a:hover { color: var(--color-accent); }
   .nav__links a { padding: 0 var(--space-xs); }
   .nav__wide { display: none; }
   .hero { padding-top: var(--space-2xl); gap: var(--space-xl); }
+  .hero h1 { font-size: clamp(2.25rem, 9vw, 2.75rem); }
   .release { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); padding: var(--space-lg) var(--space-md); }
   .release__facts, .release__links { grid-column: 1; }
   .crt__screen { border-width: 6px; border-radius: 18px; }
@@ -453,7 +434,7 @@ a:hover { color: var(--color-accent); }
 @media (prefers-reduced-motion: reduce) {
   .install__copy-label { filter: none; transform: none; transition: opacity var(--dur-short) linear; }
   .btn:active, .install__tab:active, .origin__gave a:active { transform: none; }
-  .cel-sky__sun { transition: none; }
+  .crt__sub { transition: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .nav { background: var(--color-paper); backdrop-filter: none; -webkit-backdrop-filter: none; }

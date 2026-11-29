@@ -2,7 +2,6 @@ import { episodes, origins } from "./content";
 import { Install } from "./install";
 import { Nav } from "./nav";
 import { Footer } from "./footer";
-import { Mark } from "./mark";
 
 export default function Home() {
   const latest = episodes[0];
@@ -13,7 +12,7 @@ export default function Home() {
       <main>
         <section className="hero container" aria-labelledby="hero-title">
           <div className="hero__copy">
-            <h1 id="hero-title">Open-source parts from the apps I ship.</h1>
+            <h1 id="hero-title"><span className="nowrap">Open-source</span> parts from the apps I ship.</h1>
             <p className="lead hero__lead">
               Components, agent skills and auth plugins, each one finished and free.
             </p>
@@ -27,18 +26,12 @@ export default function Home() {
             </div>
           </div>
 
-          {/* The latest release as a title card on a CRT, cel-painted, hard edges only. */}
+          {/* The latest release as a title card on a CRT: type on two flat cels, nothing drawn. */}
           <figure className="crt" aria-label={`Now showing: episode ${Number(latest.n)}, ${latest.name}`}>
             <div className="crt__screen">
-              <div className="cel-sky" aria-hidden="true">
-                <span className="cel-sky__band cel-sky__band--1" />
-                <span className="cel-sky__band cel-sky__band--2" />
-                <span className="cel-sky__band cel-sky__band--3" />
-                <span className="cel-sky__sun" />
-                <span className="cel-sky__ground" />
-              </div>
-              <p className="osd osd--tl" aria-hidden="true">Play</p>
+              <p className="osd osd--tl" aria-hidden="true">Now showing</p>
               <p className="osd osd--tr" aria-hidden="true">Ep {latest.n}</p>
+              <p className="crt__episode" aria-hidden="true">Episode {Number(latest.n)}</p>
               <p className="crt__title" aria-hidden="true">{latest.name}</p>
               <p className="sub crt__sub" aria-hidden="true">
                 {latest.subtitle}
@@ -49,7 +42,7 @@ export default function Home() {
 
         <section id="releases" className="releases container" aria-labelledby="releases-title">
           <div className="section-head">
-            <h2 id="releases-title">Every release so far</h2>
+            <h2 id="releases-title">Previously on dxbh.dev</h2>
           </div>
           <ol className="panels release-list">
             {episodes.map((ep) => (
@@ -117,17 +110,9 @@ export default function Home() {
           </div>
         </section>
 
-        <div className="bumper container" role="separator" aria-label="Intermission">
-          <div className="bumper__card">
-            <Mark size={40} />
-            <p className="bumper__line">We&rsquo;ll be right back.</p>
-            <p className="bumper__sub">After the break: install one in a line.</p>
-          </div>
-        </div>
-
         <section id="install" className="try container" aria-labelledby="install-title">
           <div className="section-head">
-            <h2 id="install-title">Install one in a line</h2>
+            <h2 id="install-title">Try this at home</h2>
           </div>
           <Install />
         </section>
