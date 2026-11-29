@@ -18,6 +18,7 @@ export function Footer() {
           <ul className="footer__links">
             <li><a href={GITHUB}>GitHub</a></li>
             <li><a href="https://ui.dxbh.dev">ui.dxbh.dev</a></li>
+            <li><a href="https://skills.dxbh.dev">skills.dxbh.dev</a></li>
             <li><a href="https://www.npmjs.com/package/better-auth-anilist">npm</a></li>
             <li><a href="https://github.com/dxbh0517/dxbh.dev">This site&rsquo;s source</a></li>
           </ul>
