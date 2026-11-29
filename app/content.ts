@@ -48,7 +48,8 @@ export const episodes: Episode[] = [
     line: "Agent skills that spend models where they earn it.",
     reading: ["7 skills"],
     home: `${GITHUB}/dxbh-skills`,
-    links: [{ label: "signalbox", href: `${GITHUB}/skill-signalbox` },
+    links: [{ label: "skills.dxbh.dev", href: "https://skills.dxbh.dev" },
+      { label: "signalbox", href: `${GITHUB}/skill-signalbox` },
     ],
   },
   {
