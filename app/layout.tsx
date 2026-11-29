@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://dxbh.dev"),
   title: "dxbh",
   description:
-    "Open-source React components, agent skills and Better Auth plugins, lifted from anime apps and finished properly.",
+    "Open-source React components, agent skills and Better Auth plugins, lifted from apps I run and finished properly.",
   openGraph: {
     title: "dxbh",
     description: "Open-source parts from the apps I ship.",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#1d1a3a", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#25233a", colorScheme: "dark" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

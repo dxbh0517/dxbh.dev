@@ -11,14 +11,14 @@
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
   /* Dusk broadcast: an indigo night ground stepped in three, cream cel ink,
      and a cel painter's flat colours, never blended. */
-  --color-paper: oklch(23% 0.055 278); --color-paper-2: oklch(28% 0.065 278); --color-paper-3: oklch(17.5% 0.045 278);
-  --color-ink: oklch(96% 0.02 85); --color-ink-2: oklch(88% 0.03 85); --color-muted: oklch(79% 0.035 280);
-  --color-rule: oklch(40% 0.07 278); --color-rule-2: oklch(52% 0.08 278);
-  --color-accent: oklch(77% 0.16 55); --color-accent-ink: oklch(22% 0.05 45); --color-accent-soft: oklch(34% 0.08 50); --color-focus: oklch(90% 0.17 100);
-  --color-pink: oklch(73% 0.16 355); --color-teal: oklch(79% 0.11 190); --color-sun: oklch(93% 0.07 90);
-  --color-sub: oklch(91% 0.17 102); --color-sub-edge: oklch(12% 0.02 278);
-  --color-cool: var(--color-teal); --color-cool-soft: oklch(33% 0.06 200);
-  --color-ok: oklch(80% 0.15 150); --color-bad: oklch(70% 0.17 25);
+  --color-paper: oklch(26% 0.035 280); --color-paper-2: oklch(31% 0.04 280); --color-paper-3: oklch(20.5% 0.03 280);
+  --color-ink: oklch(96% 0.015 85); --color-ink-2: oklch(89% 0.02 85); --color-muted: oklch(81% 0.025 280);
+  --color-rule: oklch(42% 0.045 280); --color-rule-2: oklch(54% 0.05 280);
+  --color-accent: oklch(83% 0.095 55); --color-accent-ink: oklch(25% 0.04 45); --color-accent-soft: oklch(36% 0.05 50); --color-focus: oklch(91% 0.11 100);
+  --color-pink: oklch(84% 0.085 355); --color-teal: oklch(86% 0.07 190); --color-sun: oklch(94% 0.05 90);
+  --color-sub: oklch(92% 0.11 102); --color-sub-edge: oklch(15% 0.02 280);
+  --color-cool: var(--color-teal); --color-cool-soft: oklch(35% 0.04 200);
+  --color-ok: oklch(84% 0.1 150); --color-bad: oklch(76% 0.11 25);
   --font-display: "Dela Gothic One", "Arial Black", sans-serif;
   --font-body: "Zen Kaku Gothic New", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: "VT323", ui-monospace, monospace;
