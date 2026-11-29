@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   title: "dxbh",
   description:
     "Open-source React components, agent skills and Better Auth plugins, lifted from apps I run and finished properly.",
+  authors: [{ name: "Omar ElShazly", url: "https://www.elshazly.dev/" }],
+  creator: "Omar ElShazly",
   openGraph: {
     title: "dxbh",
     description: "Open-source parts from the apps I ship.",
@@ -17,6 +19,43 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#25233a", colorScheme: "dark" };
 
+const personJsonLd = {
+  "@type": "Person",
+  name: "Omar ElShazly",
+  url: "https://www.elshazly.dev/",
+  jobTitle: "Software Developer",
+  description: "Software developer based in Canada and Egypt",
+  homeLocation: [
+    {
+      "@type": "Place",
+      address: {
+        "@type": "PostalAddress",
+        addressCountry: "CA",
+      },
+    },
+    {
+      "@type": "Place",
+      address: {
+        "@type": "PostalAddress",
+        addressCountry: "EG",
+      },
+    },
+  ],
+  sameAs: [
+    "https://github.com/dxbh0517",
+    "https://www.linkedin.com/in/elshazlyomar",
+  ],
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "dxbh",
+  url: "https://dxbh.dev",
+  author: personJsonLd,
+  creator: personJsonLd,
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
@@ -27,6 +66,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=VT323&display=swap"
+        />
+        <link rel="me" href="https://www.elshazly.dev/" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
         <script
           defer
