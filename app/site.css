@@ -162,8 +162,29 @@ a:hover { color: var(--color-accent); }
   font-size: clamp(3rem, 3vw + 1.5rem, 4.5rem);
   line-height: 1;
   color: var(--color-ink);
-  border-left: 2px solid var(--color-brand);
-  padding-left: var(--space-sm);
+}
+.title-card__top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+/* A seal in the mark's cobalt, where a title card would stamp its studio hanko. */
+.title-card__seal {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  background: var(--color-brand);
+}
+.title-card__seal .mark__tile { fill: var(--color-brand-ink); }
+.title-card__seal .mark__ink { fill: var(--color-brand); }
+/* The one authored moment: the title settles in a character at a time, as a title card does. */
+.title-card__title > span {
+  display: inline-block;
+  transition: opacity var(--dur-long) var(--ease-out), filter var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+  transition-delay: calc(var(--i) * 90ms + 150ms);
+  @starting-style { opacity: 0; filter: blur(6px); transform: translateY(-0.25em); }
 }
 .title-card__caption {
   display: grid;
@@ -433,6 +454,7 @@ a:hover { color: var(--color-accent); }
   .hero { grid-template-columns: minmax(0, 1fr); }
   .title-card { min-height: 0; grid-template-rows: auto; grid-template-columns: auto minmax(0, 1fr); align-items: end; justify-items: start; }
   .title-card__title { font-size: 2.75rem; }
+  .title-card__top { flex-direction: row-reverse; }
   .title-card__caption { border-top: 0; padding-top: 0; }
   .episode { grid-template-columns: 6rem minmax(0, 1fr); }
   .episode__reading-list, .episode__links { grid-column: 2; padding-top: 0; }
@@ -455,5 +477,6 @@ a:hover { color: var(--color-accent); }
 
 @media (prefers-reduced-motion: reduce) {
   .install__copy-label { filter: none; transform: none; transition: opacity var(--dur-short) linear; }
+  .title-card__title > span { transition: none; }
   .btn:active, .install__tab:active { transform: none; }
 }

@@ -2,6 +2,7 @@ import { episodes, origins, GITHUB } from "./content";
 import { Install } from "./install";
 import { Nav } from "./nav";
 import { Footer } from "./footer";
+import { Mark } from "./mark";
 
 export default function Home() {
   return (
@@ -29,7 +30,18 @@ export default function Home() {
           </div>
           </div>
           <figure className="title-card" aria-label="Title card">
-            <p className="title-card__title" lang="ja">開発日誌</p>
+            <div className="title-card__top">
+              <span className="title-card__seal" aria-hidden="true">
+                <Mark size={22} />
+              </span>
+              <p className="title-card__title" lang="ja" aria-label="開発日誌">
+                {Array.from("開発日誌").map((ch, i) => (
+                  <span key={i} aria-hidden="true" style={{ "--i": i } as React.CSSProperties}>
+                    {ch}
+                  </span>
+                ))}
+              </p>
+            </div>
             <figcaption className="title-card__caption">
               <span className="title-card__gloss">Kaihatsu nisshi, a dev diary</span>
               <span className="title-card__aired measured">
