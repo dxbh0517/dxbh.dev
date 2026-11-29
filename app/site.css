@@ -497,6 +497,11 @@ a:hover { color: var(--color-accent); }
   .footer__signoff { margin-left: 0; }
 }
 
+@media (max-width: 24rem) {
+  .nav__word { display: none; }
+  .nav__row { gap: var(--space-xs); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .install__copy-label { filter: none; transform: none; transition: opacity var(--dur-short) linear; }
   .title-card__title > span { transition: none; }
