@@ -1,4 +1,4 @@
-/* Hallmark · theme: custom · idea: "each open-source release airs as an episode of a 90s TV broadcast" · vibe: "dusk TV, pastel cels, subtitles, VHS" · genre: modern-minimal · job: try
+/* Hallmark · theme: custom · idea: "each open-source release as a title card on a 90s TV, in pastel cels" · vibe: "dusk TV, pastel cels, VHS readouts" · genre: modern-minimal · job: try
  * paper: dusk indigo oklch(23% 0.055 278), from a 90s evening broadcast · accent: sunset orange oklch(77% 0.16 55) with cel pink and teal, flat and hard-edged as cel paint · faces: Dela Gothic One (title cards), Zen Kaku Gothic New (body), VT323 (the VCR on-screen display)
  * hero: the latest release as a title card on a CRT, type on two flat cels with a fansub subtitle · nav: slab · footer: "next time" statement · imagery: none, the CRT card is built in CSS · signature: the CRT title card, type on two flat cels
  * axes: dark/grotesk-heavy/chromatic-orange · posture: committed · contrast: pass · fold: pass · v2.0.0 */
@@ -194,7 +194,7 @@ a:hover { color: var(--color-accent); }
 }
 .osd--tl { top: 6%; left: 6%; color: var(--color-accent-ink); text-shadow: none; }
 .osd--tr { top: 6%; right: 6%; color: var(--color-accent-ink); text-shadow: none; }
-.crt__episode {
+.crt__kicker {
   position: absolute;
   z-index: 2;
   left: 6%;
@@ -250,14 +250,15 @@ a:hover { color: var(--color-accent); }
 .releases { padding-bottom: 0; }
 .release {
   display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr) minmax(0, 12rem) minmax(0, 9rem);
+  grid-template-columns: 8.5rem minmax(0, 1fr) minmax(0, 12rem) minmax(0, 9rem);
   gap: var(--space-lg);
   align-items: start;
   padding: var(--space-lg);
   transition: background-color var(--dur-short) var(--ease-out);
 }
 .release:hover { background: color-mix(in oklab, var(--color-paper-2) 70%, var(--color-paper)); }
-.release__n { display: flex; align-items: baseline; gap: var(--space-2xs); margin: 0; color: var(--color-accent); font-family: var(--font-outlier); }
+.release__n { display: flex; align-items: baseline; gap: var(--space-xs); margin: 0; color: var(--color-accent); font-family: var(--font-outlier); }
+.release__n time { display: inline-flex; align-items: baseline; gap: var(--space-xs); }
 .release__n-word { font-size: 1.25rem; color: var(--color-muted); }
 .release__n-num { font-size: 3.25rem; line-height: 0.85; }
 .release__body { display: grid; gap: var(--space-2xs); min-width: 0; }
@@ -472,7 +473,7 @@ a:hover { color: var(--color-accent); }
 @media (max-width: 60rem) {
   .hero { grid-template-columns: minmax(0, 1fr); }
   .crt { max-width: 34rem; }
-  .release { grid-template-columns: 5.5rem minmax(0, 1fr); }
+  .release { grid-template-columns: 7.5rem minmax(0, 1fr); }
   .release__facts, .release__links { grid-column: 2; padding-top: 0; }
   .release__facts { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); }
   .release__links { display: flex; flex-wrap: wrap; gap: var(--space-md); }

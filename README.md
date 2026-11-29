@@ -1,7 +1,7 @@
 # dxbh.dev
 
-Source for [dxbh.dev](https://dxbh.dev): the open-source work of dxbh, styled
-like a 90s TV broadcast.
+Source for [dxbh.dev](https://dxbh.dev): the open-source work of dxbh, with a
+90s TV look.
 
 - **Releases:** [dxbh-ui](https://github.com/dxbh0517/dxbh-ui),
   [dxbh-skills](https://github.com/dxbh0517/dxbh-skills),

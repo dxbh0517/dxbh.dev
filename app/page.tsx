@@ -1,11 +1,15 @@
-import { episodes, origins } from "./content";
+import { releases, origins } from "./content";
+
+const monthDay = (iso: string) => iso.slice(5).replace("-", ".");
+const readable = (iso: string) =>
+  new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 import { Install } from "./install";
 import { Nav } from "./nav";
 import { Footer } from "./footer";
 import { ScrollMotion } from "./scroll-motion";
 
 export default function Home() {
-  const latest = episodes[0];
+  const latest = releases[0];
 
   return (
     <>
@@ -28,11 +32,11 @@ export default function Home() {
           </div>
 
           {/* The latest release as a title card on a CRT: type on two flat cels, nothing drawn. */}
-          <figure className="crt" aria-label={`Now showing: episode ${Number(latest.n)}, ${latest.name}`}>
+          <figure className="crt" aria-label={`Latest release: ${latest.name}, ${readable(latest.released)}`}>
             <div className="crt__screen">
-              <p className="osd osd--tl" aria-hidden="true">Now showing</p>
-              <p className="osd osd--tr" aria-hidden="true">Ep {latest.n}</p>
-              <p className="crt__episode" aria-hidden="true">Episode {Number(latest.n)}</p>
+              <p className="osd osd--tl" aria-hidden="true">dxbh.dev</p>
+              <p className="osd osd--tr" aria-hidden="true">{latest.released}</p>
+              <p className="crt__kicker" aria-hidden="true">Latest release</p>
               <p className="crt__title" aria-hidden="true">{latest.name}</p>
               <ul className="crt__facts osd-text" aria-hidden="true">
                 {latest.reading.map((r) => (
@@ -40,7 +44,7 @@ export default function Home() {
                 ))}
               </ul>
               <p className="sub crt__sub" aria-hidden="true">
-                {latest.subtitle}
+                {latest.kind}
               </p>
             </div>
           </figure>
@@ -48,26 +52,27 @@ export default function Home() {
 
         <section id="releases" className="releases container" aria-labelledby="releases-title">
           <div className="section-head">
-            <h2 id="releases-title">Previously on dxbh.dev</h2>
+            <h2 id="releases-title">Releases</h2>
           </div>
           <ol className="panels release-list">
-            {episodes.map((ep) => (
-              <li key={ep.name} className="release">
-                <p className="release__n" aria-label={`Episode ${Number(ep.n)}`}>
-                  <span className="release__n-word" aria-hidden="true">Ep</span>
-                  <span className="release__n-num" aria-hidden="true">{ep.n}</span>
+            {releases.map((rel) => (
+              <li key={rel.name} className="release">
+                <p className="release__n">
+                  <time dateTime={rel.released} aria-label={`Released ${readable(rel.released)}`}>
+                    <span className="release__n-word" aria-hidden="true">{rel.released.slice(0, 4)}</span>
+                    <span className="release__n-num" aria-hidden="true">{monthDay(rel.released)}</span>
+                  </time>
                 </p>
                 <div className="release__body">
                   <h3 className="release__name">
-                    <a href={ep.home}>{ep.name}</a>
+                    <a href={rel.home}>{rel.name}</a>
                   </h3>
-                  <p className="sub release__sub">{ep.subtitle}</p>
-                  <p className="release__line">{ep.line}</p>
-                  {ep.parts && (
-                    <ol className="release__parts" aria-label={`Packages in ${ep.name}`}>
-                      {ep.parts.map((part, i) => (
+                  <p className="sub release__sub">{rel.kind}</p>
+                  <p className="release__line">{rel.line}</p>
+                  {rel.parts && (
+                    <ol className="release__parts" aria-label={`Packages in ${rel.name}`}>
+                      {rel.parts.map((part) => (
                         <li key={part.name} className="part">
-                          <span className="part__n osd-text">Part {i + 1}</span>
                           <a className="part__name" href={part.href}>
                             {part.name}
                           </a>
@@ -85,14 +90,12 @@ export default function Home() {
                       Read more
                     </summary>
                     <div className="more__body">
-                      {ep.details.map((d) => (
+                      {rel.details.map((d) => (
                         <p key={d}>{d}</p>
                       ))}
-                      {ep.parts?.map((part, i) => (
+                      {rel.parts?.map((part) => (
                         <p key={part.name}>
-                          <strong>
-                            Part {i + 1}, {part.name}.
-                          </strong>{" "}
+                          <strong>{part.name}.</strong>{" "}
                           {part.line}
                         </p>
                       ))}
@@ -100,18 +103,15 @@ export default function Home() {
                   </details>
                 </div>
                 <ul className="release__facts osd-text" aria-label="Release facts">
-                  <li>
-                    Aired <time dateTime={ep.aired}>{ep.aired}</time>
-                  </li>
-                  {ep.reading.map((r) => (
+                  {rel.reading.map((r) => (
                     <li key={r}>{r}</li>
                   ))}
                 </ul>
                 <ul className="release__links">
                   <li>
-                    <a href={ep.home}>GitHub</a>
+                    <a href={rel.home}>GitHub</a>
                   </li>
-                  {ep.links.map((l) => (
+                  {rel.links.map((l) => (
                     <li key={l.href}>
                       <a href={l.href}>{l.label}</a>
                     </li>
@@ -124,7 +124,7 @@ export default function Home() {
 
         <section id="install" className="try container" aria-labelledby="install-title">
           <div className="section-head">
-            <h2 id="install-title">Try this at home</h2>
+            <h2 id="install-title">Install one in a line</h2>
           </div>
           <Install />
         </section>
