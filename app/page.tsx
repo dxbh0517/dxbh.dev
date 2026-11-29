@@ -1,4 +1,4 @@
-import { episodes, origins, GITHUB } from "./content";
+import { episodes, origins } from "./content";
 import { Install } from "./install";
 import { Nav } from "./nav";
 import { Footer } from "./footer";
@@ -24,8 +24,8 @@ export default function Home() {
             <a className="btn btn--primary" href="https://ui.dxbh.dev">
               Browse the components
             </a>
-            <a className="btn btn--quiet" href={GITHUB}>
-              GitHub
+            <a className="btn btn--quiet" href="#install">
+              Install one
             </a>
           </div>
           </div>
@@ -70,7 +70,11 @@ export default function Home() {
                   </p>
                   <p className="episode__line">{ep.line}</p>
                 </div>
-                <ul className="episode__reading-list measured" aria-label="Measured">
+                <ul className="episode__reading-list measured" aria-label="Release facts">
+                  <li className="episode__aired">
+                    <span lang="ja" className="episode__aired-label">放送日</span>{" "}
+                    <time dateTime={ep.aired}>{ep.aired}</time>
+                  </li>
                   {ep.reading.map((r) => (
                     <li key={r}>{r}</li>
                   ))}
@@ -108,7 +112,9 @@ export default function Home() {
                 <p className="origin__gave-label">Open-sourced from it</p>
                 <ul className="origin__gave measured">
                   {o.gave.map((g) => (
-                    <li key={g}>{g}</li>
+                    <li key={g.name}>
+                      <a href={g.href}>{g.name}</a>
+                    </li>
                   ))}
                 </ul>
               </article>
