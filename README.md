@@ -1,14 +1,14 @@
 # dxbh.dev
 
-Source for [dxbh.dev](https://dxbh.dev): the open-source work of dxbh, set as an
-anime episode guide.
+Source for [dxbh.dev](https://dxbh.dev): the open-source work of dxbh, styled
+like a 90s anime broadcast.
 
-- **Episodes:** [dxbh-ui](https://github.com/dxbh0517/dxbh-ui),
+- **Releases:** [dxbh-ui](https://github.com/dxbh0517/dxbh-ui),
   [dxbh-skills](https://github.com/dxbh0517/dxbh-skills),
   [better-auth-plugins](https://github.com/dxbh0517/better-auth-plugins),
   [switchyard](https://github.com/dxbh0517/switchyard) and
   [evolution-omarchy](https://github.com/dxbh0517/evolution-omarchy).
-- **Origins:** the parts that came out of anidub, Kōryaku and Kanshelf.
+- **Origins:** the parts that came out of anidub, Koryaku and Kanshelf.
 - **Mark:** [`public/logo.svg`](public/logo.svg), the ui.dxbh.dev tile and "D"
   without the "UI" tag (also `app/icon.svg`).
 
@@ -25,5 +25,6 @@ pnpm build
 ```
 
 Next.js 16 (App Router, fully static) with plain CSS. `app/tokens.css` and
-`app/base.css` hold the design tokens (Hallmark's Console theme); `app/site.css`
-is the page.
+`app/base.css` hold the design tokens (a custom Hallmark direction: dusk
+indigo, flat cel colours, Dela Gothic One, Zen Kaku Gothic New, VT323);
+`app/site.css` is the page.

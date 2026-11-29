@@ -6,10 +6,10 @@ export default function NotFound() {
     <>
       <Nav />
       <main className="lost container">
-        <p className="lost__kanji" lang="ja" aria-hidden="true">迷子</p>
-        <h1>This page wandered off.</h1>
-        <p>Maigo means a lost child. Nothing lives at this address.</p>
-        <a className="btn btn--primary" href="/">Back to the episode guide</a>
+        <p className="osd-text lost__osd" aria-hidden="true">No signal</p>
+        <h1>This tape is blank.</h1>
+        <p>Nothing was recorded at this address.</p>
+        <a className="btn btn--primary" href="/">Back to every release</a>
       </main>
       <Footer />
     </>
