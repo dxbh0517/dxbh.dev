@@ -28,6 +28,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=VT323&display=swap"
         />
+        <script
+          defer
+          src="https://umami.elshazly.dev/recorder.js"
+          data-website-id="ab8cb2ab-d6a3-4255-aa89-a2046632be2d"
+        />
+        <script
+          defer
+          src="https://umami.elshazly.dev/script.js"
+          data-website-id="ab8cb2ab-d6a3-4255-aa89-a2046632be2d"
+        />
       </head>
       <body>{children}</body>
     </html>
