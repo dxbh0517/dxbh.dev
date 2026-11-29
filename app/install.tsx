@@ -9,6 +9,7 @@ export function Install() {
   const [active, setActive] = useState(0);
   const [copy, setCopy] = useState<CopyState>("idle");
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const codes = useRef<(HTMLElement | null)[]>([]);
   const timer = useRef<number | undefined>(undefined);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -37,7 +38,18 @@ export function Install() {
       await navigator.clipboard.writeText(current.command);
       setCopy("copied");
     } catch {
+      // No clipboard (permissions, insecure context): select the command so a
+      // keyboard copy works, and say so.
       setCopy("failed");
+      const code = codes.current[active];
+      if (code) {
+        code.focus();
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+      }
     }
     timer.current = window.setTimeout(() => setCopy("idle"), 1800);
   };
@@ -75,8 +87,13 @@ export function Install() {
           className="install__panel"
         >
           <pre className="install__command">
-            <code>
-              <span className="install__prompt" aria-hidden="true">$ </span>
+            <span className="install__prompt" aria-hidden="true">$ </span>
+            <code
+              ref={(el) => {
+                codes.current[i] = el;
+              }}
+              tabIndex={-1}
+            >
               {item.command}
             </code>
           </pre>
@@ -89,14 +106,14 @@ export function Install() {
               onClick={onCopy}
             >
               <span key={copy} className="install__copy-label">
-                {copy === "copied" ? "Copied" : copy === "failed" ? "Select it instead" : "Copy"}
+                {copy === "copied" ? "Copied" : copy === "failed" ? "Selected, copy it" : "Copy"}
               </span>
             </button>
           </div>
         </div>
       ))}
       <p className="visually-hidden" aria-live="polite">
-        {copy === "copied" ? "Command copied." : copy === "failed" ? "Could not copy. Select the command instead." : ""}
+        {copy === "copied" ? "Command copied." : copy === "failed" ? "Could not copy automatically. The command is selected; press Control C or Command C." : ""}
       </p>
     </div>
   );

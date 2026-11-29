@@ -13,7 +13,7 @@ export default function Home() {
           <div className="hero__copy">
           <h1 id="hero-title">
             <ruby>
-              Open-source<rt lang="ja">オープンソース</rt>
+              Open-source<rt lang="ja" aria-hidden="true">オープンソース</rt>
             </ruby>{" "}
             parts from the apps I ship.
           </h1>
@@ -60,7 +60,7 @@ export default function Home() {
             {episodes.map((ep) => (
               <li key={ep.name} className="episode">
                 <p className="episode__n measured" aria-label={`Episode ${Number(ep.n)}`}>
-                  <span aria-hidden="true">第{ep.n}話</span>
+                  <span aria-hidden="true">第{Number(ep.n)}話</span>
                 </p>
                 <div className="episode__body">
                   <h3 className="episode__name"><a href={ep.home}>{ep.name}</a></h3>
