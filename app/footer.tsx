@@ -5,10 +5,6 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="container">
-        <p className="sub footer__preview">In progress</p>
-        <p className="footer__statement">
-          Proposing both Better Auth plugins upstream.
-        </p>
         <p className="footer__bio">dxbh builds apps and gives away the parts that hold up.</p>
         <div className="footer__row">
           <a className="footer__brand" href="/" aria-label="dxbh, home">

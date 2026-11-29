@@ -163,7 +163,7 @@ Source of truth: `app/tokens.css` (tokens) and `app/site.css` (the page). Produc
 - **Ground in three steps:** `paper` for the page, `paper-2` one step up for panels and rows, `paper-3` the deepest for the CRT bezel, command wells, chips and the footer.
 - **Pastel, not saturated:** every cel sits at chroma 0.1 or below and lightness 83% or above; the ground is a low-chroma indigo. Keep new colours in that range.
 - **Cel paint:** `cel-orange` is the one primary action and the title-card cel; `cel-teal` and `cel-pink` paint the origin cards and carry figures (teal). Cels are flat fills split hard; a gradient is only ever a hard stop between two cels, never a blend.
-- **Caption:** `subtitle` yellow with a 1px `subtitle-edge` outline, for each release's short kind ("A component registry") and the footer's "In progress" label only.
+- **Caption:** `subtitle` yellow with a 1px `subtitle-edge` outline, for each release's short kind ("A component registry") only.
 - **The mark** keeps its own `brand-tile` and `brand-ink`.
 - Text on cels uses `cel-ink`. Measured contrast: muted on paper-2 7.6:1, cel-ink on cel-orange 8:1.
 
@@ -176,7 +176,7 @@ Source of truth: `app/tokens.css` (tokens) and `app/site.css` (the page). Produc
 
 ## Layout
 
-One container (1440px max, 64px gutters; 24px under 60rem, 16px under 40rem). Order: hero (headline and two actions, ui.dxbh.dev and skills.dxbh.dev, beside the CRT), "Releases" (release rows), "Install one in a line", "Where the parts came from" (three origin cards), footer ("In progress"). One section gap of 120px between sections. Release rows are a four-column grid (numeral, body, facts, links) that collapses to two columns under 60rem and one under 40rem. Origin cards go one per row under 60rem.
+One container (1440px max, 64px gutters; 24px under 60rem, 16px under 40rem). Order: hero (headline and two actions, ui.dxbh.dev and skills.dxbh.dev, beside the CRT), "Releases" (release rows), "Install one in a line", "Where the parts came from" (three origin cards), footer (bio and links). One section gap of 120px between sections. Release rows are a four-column grid (numeral, body, facts, links) that collapses to two columns under 60rem and one under 40rem. Origin cards go one per row under 60rem.
 
 ## Elevation & Depth
 
