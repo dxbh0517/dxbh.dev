@@ -5,10 +5,11 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="container">
-        <p className="footer__preview" lang="ja">次回予告</p>
+        <p className="sub footer__preview">Next time on dxbh.dev</p>
         <p className="footer__statement">
-          Next time: the AniList provider, proposed upstream to Better Auth.
+          The AniList provider, proposed upstream to Better Auth.
         </p>
+        <p className="footer__bio">dxbh builds anime apps and gives away the parts that hold up.</p>
         <div className="footer__row">
           <a className="footer__brand" href="/" aria-label="dxbh, home">
             <Mark size={24} />
@@ -20,9 +21,7 @@ export function Footer() {
             <li><a href="https://www.npmjs.com/package/better-auth-anilist">npm</a></li>
             <li><a href="https://github.com/dxbh0517/dxbh.dev">This site&rsquo;s source</a></li>
           </ul>
-          <p className="footer__signoff">
-            <span aria-hidden="true">(・ω・)ノ </span>See you next episode.
-          </p>
+          <p className="footer__signoff">See you next time.</p>
         </div>
       </div>
     </footer>

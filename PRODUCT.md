@@ -9,8 +9,10 @@
 - **Scope:** open-source work only. Freelance and client work never appears.
   The three anime apps appear as origins of open-source parts; their source is
   private and they link to their live sites.
-- **Tone:** minimal, with a fun anime-programmer layer: releases as numbered
-  episodes with Japanese titles, a vertical title card, a 次回予告 footer.
+- **Tone:** minimal, with a 90s anime look and every word in English: releases
+  air as numbered episodes with subtitle-style titles, the hero is a CRT title
+  card with a cel-painted sunset, a "we'll be right back" break card, a "next
+  time" footer. No Japanese text, no "episode guide" heading.
 - **Mark:** the ui.dxbh.dev tile and "D" without the "UI" tag.
 - **Truth:** every fact lives in `app/content.ts` and comes from a public repo
   or npm. No invented metrics, quotes or logos.

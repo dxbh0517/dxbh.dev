@@ -6,9 +6,8 @@ export const GITHUB = "https://github.com/dxbh0517";
 export type Episode = {
   n: string;
   name: string;
-  /** Episode title, read as a fansub would set it. */
-  ja: string;
-  jaReading: string;
+  /** The episode title, set as a subtitle. */
+  subtitle: string;
   line: string;
   /** The day the repo went up on GitHub. */
   aired: string;
@@ -24,8 +23,7 @@ export const episodes: Episode[] = [
     n: "05",
     name: "dxbh-ui",
     aired: "2026-11-28",
-    ja: "部品の話",
-    jaReading: "The one about parts",
+    subtitle: "The one about parts",
     line: "React components for shadcn, installed as source.",
     reading: ["24 components", "9 foundations"],
     home: `${GITHUB}/dxbh-ui`,
@@ -35,8 +33,7 @@ export const episodes: Episode[] = [
     n: "04",
     name: "better-auth-plugins",
     aired: "2026-11-26",
-    ja: "認証の話",
-    jaReading: "The one about signing in",
+    subtitle: "The one about signing in",
     line: "AniList sign-in and honest email codes.",
     reading: ["2 packages", "v0.1.0"],
     home: `${GITHUB}/better-auth-plugins`,
@@ -47,8 +44,7 @@ export const episodes: Episode[] = [
     n: "03",
     name: "dxbh-skills",
     aired: "2026-11-24",
-    ja: "段取りの話",
-    jaReading: "The one about the plan",
+    subtitle: "The one about the plan",
     line: "Agent skills that spend models where they earn it.",
     reading: ["7 skills"],
     home: `${GITHUB}/dxbh-skills`,
@@ -59,8 +55,7 @@ export const episodes: Episode[] = [
     n: "02",
     name: "evolution-omarchy",
     aired: "2026-11-19",
-    ja: "受信箱の話",
-    jaReading: "The one about the inbox",
+    subtitle: "The one about the inbox",
     line: "Evolution mail, one inbox, Tokyo Night.",
     reading: ["Evolution 3.62.1"],
     home: `${GITHUB}/evolution-omarchy`,
@@ -70,8 +65,7 @@ export const episodes: Episode[] = [
     n: "01",
     name: "switchyard",
     aired: "2026-11-08",
-    ja: "線路の話",
-    jaReading: "The one about the tracks",
+    subtitle: "The one about the tracks",
     line: "One GPU, shared by vLLM and ComfyUI.",
     reading: ["v0.1.0"],
     home: `${GITHUB}/switchyard`,
@@ -81,8 +75,8 @@ export const episodes: Episode[] = [
 
 export type Origin = {
   name: string;
-  kanji: string;
-  kanjiGloss: string;
+  /** The flat cel colour its card is painted in. */
+  cel: "orange" | "teal" | "pink";
   line: string;
   href: string;
   host: string;
@@ -93,8 +87,7 @@ export type Origin = {
 export const origins: Origin[] = [
   {
     name: "anidub",
-    kanji: "吹替",
-    kanjiGloss: "fukikae, a dub",
+    cel: "orange",
     line: "English dub status for 12,000+ anime, with a public API and an AniList extension.",
     href: "https://anidub.moe",
     host: "anidub.moe",
@@ -107,9 +100,8 @@ export const origins: Origin[] = [
     ],
   },
   {
-    name: "Kōryaku",
-    kanji: "攻略",
-    kanjiGloss: "kōryaku, a walkthrough",
+    name: "Koryaku",
+    cel: "teal",
     line: "A companion for AniList's watching and reading challenges.",
     href: "https://koryaku.vercel.app",
     host: "koryaku.vercel.app",
@@ -121,8 +113,7 @@ export const origins: Origin[] = [
   },
   {
     name: "Kanshelf",
-    kanji: "巻",
-    kanjiGloss: "kan, a numbered volume",
+    cel: "pink",
     line: "The manga shelf that knows which edition you own.",
     href: "https://kanshelf.com",
     host: "kanshelf.com",

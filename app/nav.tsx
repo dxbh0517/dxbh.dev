@@ -11,7 +11,7 @@ export function Nav() {
         </a>
         <nav aria-label="Sections">
           <ul className="nav__links">
-            <li><a href="/#episodes">Episodes</a></li>
+            <li><a href="/#releases">Releases</a></li>
             <li className="nav__wide"><a href="/#origins">Origins</a></li>
             <li><a href="/#install">Install</a></li>
             <li><a href={GITHUB}>GitHub</a></li>
