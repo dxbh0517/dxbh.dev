@@ -62,6 +62,41 @@ export default function Home() {
                   </h3>
                   <p className="sub release__sub">{ep.subtitle}</p>
                   <p className="release__line">{ep.line}</p>
+                  {ep.parts && (
+                    <ol className="release__parts" aria-label={`Packages in ${ep.name}`}>
+                      {ep.parts.map((part, i) => (
+                        <li key={part.name} className="part">
+                          <span className="part__n osd-text">Part {i + 1}</span>
+                          <a className="part__name" href={part.href}>
+                            {part.name}
+                          </a>
+                          <span className="part__version osd-text">v{part.version}</span>
+                          <span className="part__short">{part.short}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                  <details className="more">
+                    <summary className="more__summary">
+                      <svg className="more__chevron" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                        <path d="M4 5.5 7 8.5l3-3" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      Read more
+                    </summary>
+                    <div className="more__body">
+                      {ep.details.map((d) => (
+                        <p key={d}>{d}</p>
+                      ))}
+                      {ep.parts?.map((part, i) => (
+                        <p key={part.name}>
+                          <strong>
+                            Part {i + 1}, {part.name}.
+                          </strong>{" "}
+                          {part.line}
+                        </p>
+                      ))}
+                    </div>
+                  </details>
                 </div>
                 <ul className="release__facts osd-text" aria-label="Release facts">
                   <li>
@@ -97,7 +132,7 @@ export default function Home() {
           <div className="section-head">
             <h2 id="origins-title">Where the parts came from</h2>
             <p className="section-head__note">
-              Three anime apps of mine. The apps stay closed; the parts are open.
+              My anime apps. The apps stay closed; the parts are open.
             </p>
           </div>
           <div className="origin-grid">
