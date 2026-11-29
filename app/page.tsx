@@ -21,8 +21,8 @@ export default function Home() {
               <a className="btn btn--primary" href="https://ui.dxbh.dev">
                 Browse the components
               </a>
-              <a className="btn btn--quiet" href="#install">
-                Install one
+              <a className="btn btn--quiet" href="https://skills.dxbh.dev">
+                Find a skill
               </a>
             </div>
           </div>
