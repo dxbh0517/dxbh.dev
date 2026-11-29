@@ -45,15 +45,13 @@ export function ScrollMotion() {
         onEnter: (cards) => gsap.to(cards, { y: 0, opacity: 1, duration: 0.7, ease, stagger: 0.12, overwrite: true }),
       });
 
-      // The install panel and the closing statement.
-      gsap.utils.toArray<HTMLElement>(".install, .footer__statement").forEach((el) => {
-        gsap.from(el, {
-          y: 24,
-          opacity: 0,
-          duration: 0.7,
-          ease,
-          scrollTrigger: { trigger: el, start: "top 90%", once: true },
-        });
+      // The install panel.
+      gsap.from(".install", {
+        y: 24,
+        opacity: 0,
+        duration: 0.7,
+        ease,
+        scrollTrigger: { trigger: ".install", start: "top 90%", once: true },
       });
 
       // The CRT drifts up and eases back a touch as the hero scrolls away,

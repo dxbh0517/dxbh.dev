@@ -429,21 +429,10 @@ a:hover { color: var(--color-accent); }
 }
 .install__copy[data-state="copied"] { border-color: var(--color-ok); color: var(--color-ok); }
 
-/* ---------- footer: next time ---------- */
+/* ---------- footer ---------- */
 
 .footer { background: var(--color-paper-3); padding: var(--section-gap-s) 0 var(--space-xl); }
-.footer__preview { font-size: var(--text-lg); }
-.footer__statement {
-  margin-top: var(--space-sm);
-  max-width: 20ch;
-  font-family: var(--font-display);
-  font-size: var(--text-section);
-  line-height: 1.1;
-  text-wrap: balance;
-  overflow-wrap: break-word;
-  min-width: 0;
-}
-.footer__bio { margin-top: var(--space-lg); color: var(--color-muted); }
+.footer__bio { margin: 0; color: var(--color-muted); }
 .footer__row {
   display: flex;
   flex-wrap: wrap;
