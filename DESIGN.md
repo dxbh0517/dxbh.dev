@@ -51,10 +51,60 @@ typography:
     fontWeight: 400
     lineHeight: 1.2
     letterSpacing: "0em"
+  osd-small:
+    fontFamily: "VT323, ui-monospace, monospace"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.2
+    letterSpacing: "0em"
+  osd-crt:
+    fontFamily: "VT323, ui-monospace, monospace"
+    fontSize: "1.375rem"
+    fontWeight: 400
+    lineHeight: 1.2
+    letterSpacing: "0em"
+  osd-corner:
+    fontFamily: "VT323, ui-monospace, monospace"
+    fontSize: "1.5rem"
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: "0em"
+  command:
+    fontFamily: "VT323, ui-monospace, monospace"
+    fontSize: "clamp(1.25rem, 0.6vw + 1.05rem, 1.625rem)"
+    fontWeight: 400
+    lineHeight: 1.3
+    letterSpacing: "0em"
+  numeral:
+    fontFamily: "VT323, ui-monospace, monospace"
+    fontSize: "3.25rem"
+    fontWeight: 400
+    lineHeight: 0.85
+    letterSpacing: "0em"
+  crt-episode:
+    fontFamily: "Dela Gothic One, Arial Black, sans-serif"
+    fontSize: "clamp(1.25rem, 1vw + 0.75rem, 1.75rem)"
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: "0em"
+  crt-title:
+    fontFamily: "Dela Gothic One, Arial Black, sans-serif"
+    fontSize: "clamp(2.25rem, 3vw + 1rem, 3.75rem)"
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: "0em"
+  display-phone:
+    fontFamily: "Dela Gothic One, Arial Black, sans-serif"
+    fontSize: "clamp(2.25rem, 9vw, 2.75rem)"
+    fontWeight: 400
+    lineHeight: 1.08
+    letterSpacing: "-0.01em"
 rounded:
+  hairline: "2px"
   control: "8px"
   chip: "6px"
   card: "14px"
+  crt-phone: "18px"
   crt: "28px"
 spacing:
   2xs: "4px"
@@ -139,6 +189,8 @@ Controls 8px, chips 6px, cards 14px, the CRT bezel 28px (18px on phones) with a 
 
 - **CRT title card:** "Now showing" and "Ep NN" in the corners, "Episode N" and the release name on the orange cel, the release's real figures on the indigo cel, the subtitle centred at the bottom. The subtitle fades in 0.5s after load (the page's one authored moment; static under reduced motion).
 - **Release row:** VT323 numeral in orange, name linked to the repo, yellow subtitle, one-line description, facts in teal (air date, counts, version), links (GitHub first, then any docs or npm).
+- **Parts:** a release that publishes several packages (better-auth-plugins) lists each as "Part N" on a `paper-3` well: the number in orange, the package name linked to npm, its version in teal, and one short line.
+- **Read more:** a native `<details>` under each release with the fuller explanation (and each part's full description). The chevron is an inline SVG that rotates; the body fades in from `@starting-style`. Closed bodies are `display: none` so they stay out of layout. Keep the visible text of a release to its name, subtitle, one line and its parts; everything longer goes inside Read more.
 - **Install:** a tablist (arrow, Home and End keys) over a command well. Copy cross-fades its label; on clipboard failure it selects the command and says so in a live region.
 - **Origin card:** a cel head (orange, teal or pink) with the app name and host, then a line and the parts it gave, each a chip linking to its docs page, registry file or npm package.
 - **Buttons and tabs:** press feedback on pointer-down (`scale(0.97)` in 60ms), `touch-action: manipulation`, a 3px yellow focus ring that appears instantly.

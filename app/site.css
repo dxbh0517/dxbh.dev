@@ -281,6 +281,60 @@ a:hover { color: var(--color-accent); }
 .release__links a:hover { color: var(--color-accent); text-decoration-color: currentColor; }
 .release__links a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 
+/* Parts: the separately published packages of one release, a two-parter. */
+.release__parts { display: grid; gap: var(--space-xs); margin: var(--space-sm) 0 0; padding: 0; list-style: none; }
+.part {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2xs) var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-3);
+}
+.part__n { color: var(--color-accent); }
+.part__name { font-weight: 700; color: var(--color-ink); text-decoration-color: var(--color-rule-2); }
+.part__name:hover { color: var(--color-accent); }
+.part__name:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.part__version { color: var(--color-teal); }
+.part__short { flex-basis: 100%; color: var(--color-muted); font-size: var(--text-sm); }
+
+/* More about this episode: native disclosure, works without script. */
+.more { margin-top: var(--space-sm); }
+.more__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 36px;
+  padding: 0 var(--space-sm) 0 var(--space-xs);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.more__summary::-webkit-details-marker { display: none; }
+.more__summary:hover { background: var(--color-paper); color: var(--color-ink); }
+.more__summary:active { transform: scale(0.97); transition-duration: 60ms; }
+.more__summary:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; transition: none; }
+.more__chevron { transition: transform var(--dur-short) var(--ease-out); }
+.more[open] .more__chevron { transform: rotate(180deg); }
+.more__body {
+  display: grid;
+  gap: var(--space-sm);
+  max-width: 64ch;
+  padding: var(--space-sm) 0 var(--space-xs) var(--space-xs);
+  color: var(--color-ink-2);
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+  @starting-style { opacity: 0; transform: translateY(-4px); }
+}
+.more__body strong { color: var(--color-ink); }
+.more:not([open]) .more__body { display: none; }
+
 /* ---------- origins: cel cards ---------- */
 
 .origins { padding-top: var(--section-gap-s); padding-bottom: var(--section-gap); }
@@ -449,6 +503,8 @@ a:hover { color: var(--color-accent); }
   .install__copy-label { filter: none; transform: none; transition: opacity var(--dur-short) linear; }
   .btn:active, .install__tab:active, .origin__gave a:active { transform: none; }
   .crt__sub { transition: none; }
+  .more__body, .more__chevron { transition: none; }
+  .more__summary:active { transform: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .nav { background: var(--color-paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
