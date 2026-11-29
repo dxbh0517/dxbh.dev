@@ -10,6 +10,8 @@ export type Episode = {
   ja: string;
   jaReading: string;
   line: string;
+  /** The day the repo went up on GitHub. */
+  aired: string;
   /** What the repo measures: a count, a version. */
   reading: string[];
   /** The repo; the name links here. */
@@ -19,8 +21,9 @@ export type Episode = {
 
 export const episodes: Episode[] = [
   {
-    n: "01",
+    n: "05",
     name: "dxbh-ui",
+    aired: "2026-11-28",
     ja: "部品の話",
     jaReading: "The one about parts",
     line: "React components for shadcn, installed as source.",
@@ -29,19 +32,9 @@ export const episodes: Episode[] = [
     links: [{ label: "ui.dxbh.dev", href: "https://ui.dxbh.dev" }],
   },
   {
-    n: "02",
-    name: "dxbh-skills",
-    ja: "段取りの話",
-    jaReading: "The one about the plan",
-    line: "Agent skills that spend models where they earn it.",
-    reading: ["7 skills"],
-    home: `${GITHUB}/dxbh-skills`,
-    links: [{ label: "signalbox", href: `${GITHUB}/skill-signalbox` },
-    ],
-  },
-  {
-    n: "03",
+    n: "04",
     name: "better-auth-plugins",
+    aired: "2026-11-26",
     ja: "認証の話",
     jaReading: "The one about signing in",
     line: "AniList sign-in and honest email codes.",
@@ -51,23 +44,37 @@ export const episodes: Episode[] = [
     ],
   },
   {
-    n: "04",
-    name: "switchyard",
-    ja: "線路の話",
-    jaReading: "The one about the tracks",
-    line: "One GPU, shared by vLLM and ComfyUI.",
-    reading: ["v0.1.0"],
-    home: `${GITHUB}/switchyard`,
-    links: [],
+    n: "03",
+    name: "dxbh-skills",
+    aired: "2026-11-24",
+    ja: "段取りの話",
+    jaReading: "The one about the plan",
+    line: "Agent skills that spend models where they earn it.",
+    reading: ["7 skills"],
+    home: `${GITHUB}/dxbh-skills`,
+    links: [{ label: "signalbox", href: `${GITHUB}/skill-signalbox` },
+    ],
   },
   {
-    n: "05",
+    n: "02",
     name: "evolution-omarchy",
+    aired: "2026-11-19",
     ja: "受信箱の話",
     jaReading: "The one about the inbox",
     line: "Evolution mail, one inbox, Tokyo Night.",
     reading: ["Evolution 3.62.1"],
     home: `${GITHUB}/evolution-omarchy`,
+    links: [],
+  },
+  {
+    n: "01",
+    name: "switchyard",
+    aired: "2026-11-08",
+    ja: "線路の話",
+    jaReading: "The one about the tracks",
+    line: "One GPU, shared by vLLM and ComfyUI.",
+    reading: ["v0.1.0"],
+    home: `${GITHUB}/switchyard`,
     links: [],
   },
 ];
@@ -79,7 +86,8 @@ export type Origin = {
   line: string;
   href: string;
   host: string;
-  gave: string[];
+  /** Open-source parts that came out of the app, each linked to its docs or package. */
+  gave: { name: string; href: string }[];
 };
 
 export const origins: Origin[] = [
@@ -90,7 +98,13 @@ export const origins: Origin[] = [
     line: "English dub status for 12,000+ anime, with a public API and an AniList extension.",
     href: "https://anidub.moe",
     host: "anidub.moe",
-    gave: ["copy-button", "command-palette", "local-time", "use-client-value", "use-now"],
+    gave: [
+      { name: "copy-button", href: "https://ui.dxbh.dev/docs/copy-button" },
+      { name: "command-palette", href: "https://ui.dxbh.dev/docs/command-palette" },
+      { name: "local-time", href: "https://ui.dxbh.dev/docs/local-time" },
+      { name: "use-client-value", href: "https://ui.dxbh.dev/docs" },
+      { name: "use-now", href: "https://ui.dxbh.dev/docs" },
+    ],
   },
   {
     name: "Kōryaku",
@@ -99,7 +113,11 @@ export const origins: Origin[] = [
     line: "A companion for AniList's watching and reading challenges.",
     href: "https://koryaku.vercel.app",
     host: "koryaku.vercel.app",
-    gave: ["countdown", "use-now", "better-auth-anilist"],
+    gave: [
+      { name: "countdown", href: "https://ui.dxbh.dev/docs/countdown" },
+      { name: "use-now", href: "https://ui.dxbh.dev/docs" },
+      { name: "better-auth-anilist", href: "https://www.npmjs.com/package/better-auth-anilist" },
+    ],
   },
   {
     name: "Kanshelf",
@@ -108,7 +126,14 @@ export const origins: Origin[] = [
     line: "The manga shelf that knows which edition you own.",
     href: "https://kanshelf.com",
     host: "kanshelf.com",
-    gave: ["snap-rail", "segmented", "star-rating", "page-states", "spring", "better-auth-plunk"],
+    gave: [
+      { name: "snap-rail", href: "https://ui.dxbh.dev/docs/snap-rail" },
+      { name: "segmented", href: "https://ui.dxbh.dev/docs/segmented" },
+      { name: "star-rating", href: "https://ui.dxbh.dev/docs/star-rating" },
+      { name: "page-states", href: "https://ui.dxbh.dev/docs/page-states" },
+      { name: "spring", href: "https://ui.dxbh.dev/docs" },
+      { name: "better-auth-plunk", href: "https://www.npmjs.com/package/better-auth-plunk" },
+    ],
   },
 ];
 
