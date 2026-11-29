@@ -33,6 +33,11 @@ export default function Home() {
               <p className="osd osd--tr" aria-hidden="true">Ep {latest.n}</p>
               <p className="crt__episode" aria-hidden="true">Episode {Number(latest.n)}</p>
               <p className="crt__title" aria-hidden="true">{latest.name}</p>
+              <ul className="crt__facts osd-text" aria-hidden="true">
+                {latest.reading.map((r) => (
+                  <li key={r}>{r}</li>
+                ))}
+              </ul>
               <p className="sub crt__sub" aria-hidden="true">
                 {latest.subtitle}
               </p>
@@ -67,6 +72,9 @@ export default function Home() {
                   ))}
                 </ul>
                 <ul className="release__links">
+                  <li>
+                    <a href={ep.home}>GitHub</a>
+                  </li>
                   {ep.links.map((l) => (
                     <li key={l.href}>
                       <a href={l.href}>{l.label}</a>
@@ -78,11 +86,18 @@ export default function Home() {
           </ol>
         </section>
 
+        <section id="install" className="try container" aria-labelledby="install-title">
+          <div className="section-head">
+            <h2 id="install-title">Try this at home</h2>
+          </div>
+          <Install />
+        </section>
+
         <section id="origins" className="origins container" aria-labelledby="origins-title">
           <div className="section-head">
             <h2 id="origins-title">Where the parts came from</h2>
             <p className="section-head__note">
-              Three anime apps of mine. The apps stay closed; what they taught me is open.
+              Three anime apps of mine. The apps stay closed; the parts are open.
             </p>
           </div>
           <div className="origin-grid">
@@ -96,8 +111,7 @@ export default function Home() {
                 </div>
                 <div className="origin__body">
                   <p className="origin__line">{o.line}</p>
-                  <p className="origin__gave-label">Open-sourced from it</p>
-                  <ul className="origin__gave">
+                  <ul className="origin__gave" aria-label={`Open-sourced from ${o.name}`}>
                     {o.gave.map((g) => (
                       <li key={g.name}>
                         <a href={g.href}>{g.name}</a>
@@ -110,12 +124,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="install" className="try container" aria-labelledby="install-title">
-          <div className="section-head">
-            <h2 id="install-title">Try this at home</h2>
-          </div>
-          <Install />
-        </section>
       </main>
       <Footer />
     </>

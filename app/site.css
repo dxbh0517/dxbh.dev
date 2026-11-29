@@ -218,6 +218,19 @@ a:hover { color: var(--color-accent); }
   overflow-wrap: break-word;
   min-width: 0;
 }
+.crt__facts {
+  position: absolute;
+  z-index: 2;
+  left: 6%;
+  top: 64%;
+  display: grid;
+  gap: var(--space-3xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-teal);
+  font-size: 1.375rem;
+}
 .crt__sub {
   position: absolute;
   z-index: 2;
@@ -234,7 +247,7 @@ a:hover { color: var(--color-accent); }
 
 /* ---------- releases ---------- */
 
-.releases { padding-bottom: var(--section-gap-s); }
+.releases { padding-bottom: 0; }
 .release {
   display: grid;
   grid-template-columns: 6.5rem minmax(0, 1fr) minmax(0, 12rem) minmax(0, 9rem);
@@ -270,7 +283,7 @@ a:hover { color: var(--color-accent); }
 
 /* ---------- origins: cel cards ---------- */
 
-.origins { padding-top: var(--section-gap-s); padding-bottom: var(--section-gap-s); }
+.origins { padding-top: var(--section-gap-s); padding-bottom: var(--section-gap); }
 .origin-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
 .origin {
   display: flex;
@@ -293,7 +306,7 @@ a:hover { color: var(--color-accent); }
 .origin__body { display: flex; flex-direction: column; gap: var(--space-xs); padding: var(--space-lg); flex: 1; }
 .origin__line { color: var(--color-ink-2); }
 .origin__gave-label { margin-top: auto; padding-top: var(--space-md); color: var(--color-muted); font-size: var(--text-sm); font-weight: 500; }
-.origin__gave { display: flex; flex-wrap: wrap; gap: var(--space-2xs); margin: 0; padding: 0; list-style: none; }
+.origin__gave { display: flex; flex-wrap: wrap; gap: var(--space-2xs); margin: auto 0 0; padding: var(--space-md) 0 0; list-style: none; }
 .origin__gave a {
   display: inline-flex;
   align-items: center;
@@ -315,7 +328,7 @@ a:hover { color: var(--color-accent); }
 
 /* ---------- install ---------- */
 
-.try { padding-top: var(--section-gap-s); padding-bottom: var(--section-gap); }
+.try { padding-top: var(--section-gap-s); padding-bottom: 0; }
 .install { border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); overflow: hidden; }
 .install__tabs { display: flex; flex-wrap: wrap; gap: var(--space-2xs); padding: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .install__tab {
@@ -421,6 +434,7 @@ a:hover { color: var(--color-accent); }
   .release__facts, .release__links { grid-column: 1; }
   .crt__screen { border-width: 6px; border-radius: 18px; }
   .osd { font-size: 1.125rem; }
+  .crt__facts { font-size: 1.125rem; top: 62%; }
   .install__panel { padding: var(--space-md); }
   .install__command { padding: var(--space-md); }
   .footer__signoff { margin-left: 0; }

@@ -88,15 +88,15 @@ export const origins: Origin[] = [
   {
     name: "anidub",
     cel: "orange",
-    line: "English dub status for 12,000+ anime, with a public API and an AniList extension.",
+    line: "English dub status for 12,000+ anime, with a public API.",
     href: "https://anidub.moe",
     host: "anidub.moe",
     gave: [
       { name: "copy-button", href: "https://ui.dxbh.dev/docs/copy-button" },
       { name: "command-palette", href: "https://ui.dxbh.dev/docs/command-palette" },
       { name: "local-time", href: "https://ui.dxbh.dev/docs/local-time" },
-      { name: "use-client-value", href: "https://ui.dxbh.dev/docs" },
-      { name: "use-now", href: "https://ui.dxbh.dev/docs" },
+      { name: "use-client-value", href: "https://ui.dxbh.dev/r/use-client-value.json" },
+      { name: "use-now", href: "https://ui.dxbh.dev/r/use-now.json" },
     ],
   },
   {
@@ -107,7 +107,7 @@ export const origins: Origin[] = [
     host: "koryaku.vercel.app",
     gave: [
       { name: "countdown", href: "https://ui.dxbh.dev/docs/countdown" },
-      { name: "use-now", href: "https://ui.dxbh.dev/docs" },
+      { name: "use-now", href: "https://ui.dxbh.dev/r/use-now.json" },
       { name: "better-auth-anilist", href: "https://www.npmjs.com/package/better-auth-anilist" },
     ],
   },
@@ -122,7 +122,7 @@ export const origins: Origin[] = [
       { name: "segmented", href: "https://ui.dxbh.dev/docs/segmented" },
       { name: "star-rating", href: "https://ui.dxbh.dev/docs/star-rating" },
       { name: "page-states", href: "https://ui.dxbh.dev/docs/page-states" },
-      { name: "spring", href: "https://ui.dxbh.dev/docs" },
+      { name: "spring", href: "https://ui.dxbh.dev/r/spring.json" },
       { name: "better-auth-plunk", href: "https://www.npmjs.com/package/better-auth-plunk" },
     ],
   },
