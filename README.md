@@ -1,7 +1,7 @@
 # dxbh.dev
 
 Source for [dxbh.dev](https://dxbh.dev): the open-source work of dxbh, styled
-like a 90s anime broadcast.
+like a 90s TV broadcast.
 
 - **Releases:** [dxbh-ui](https://github.com/dxbh0517/dxbh-ui),
   [dxbh-skills](https://github.com/dxbh0517/dxbh-skills),
@@ -25,6 +25,7 @@ pnpm build
 ```
 
 Next.js 16 (App Router, fully static) with plain CSS. `app/tokens.css` and
-`app/base.css` hold the design tokens (a custom Hallmark direction: dusk
-indigo, flat cel colours, Dela Gothic One, Zen Kaku Gothic New, VT323);
+`app/base.css` hold the design tokens (a custom Hallmark direction: muted
+indigo, flat pastel cels, Dela Gothic One, Zen Kaku Gothic New, VT323);
+`app/scroll-motion.tsx` holds the GSAP scroll choreography;
 `app/site.css` is the page.

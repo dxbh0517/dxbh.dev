@@ -132,7 +132,7 @@ export const origins: Origin[] = [
   {
     name: "anidub",
     cel: "orange",
-    line: "English dub status for 12,000+ anime, with a public API and an AniList extension.",
+    line: "English dub status for 12,000+ titles, with a public API and an AniList extension.",
     href: "https://anidub.moe",
     host: "anidub.moe",
     gave: [
@@ -158,7 +158,7 @@ export const origins: Origin[] = [
   {
     name: "Kanshelf",
     cel: "pink",
-    line: "The manga shelf that knows which edition you own. Scan a cover to add it.",
+    line: "A shelf that knows which edition of each volume you own. Scan a cover to add it.",
     href: "https://kanshelf.com",
     host: "kanshelf.com",
     gave: [

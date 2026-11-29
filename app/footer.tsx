@@ -9,7 +9,7 @@ export function Footer() {
         <p className="footer__statement">
           The AniList provider, proposed upstream to Better Auth.
         </p>
-        <p className="footer__bio">dxbh builds anime apps and gives away the parts that hold up.</p>
+        <p className="footer__bio">dxbh builds apps and gives away the parts that hold up.</p>
         <div className="footer__row">
           <a className="footer__brand" href="/" aria-label="dxbh, home">
             <Mark size={24} />

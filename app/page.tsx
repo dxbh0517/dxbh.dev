@@ -2,6 +2,7 @@ import { episodes, origins } from "./content";
 import { Install } from "./install";
 import { Nav } from "./nav";
 import { Footer } from "./footer";
+import { ScrollMotion } from "./scroll-motion";
 
 export default function Home() {
   const latest = episodes[0];
@@ -132,7 +133,7 @@ export default function Home() {
           <div className="section-head">
             <h2 id="origins-title">Where the parts came from</h2>
             <p className="section-head__note">
-              My anime apps. The apps stay closed; the parts are open.
+              Apps I run. The apps stay closed; the parts are open.
             </p>
           </div>
           <div className="origin-grid">
@@ -161,6 +162,7 @@ export default function Home() {
 
       </main>
       <Footer />
+      <ScrollMotion />
     </>
   );
 }
