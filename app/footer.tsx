@@ -5,9 +5,9 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="container">
-        <p className="sub footer__preview">Next time on dxbh.dev</p>
+        <p className="sub footer__preview">In progress</p>
         <p className="footer__statement">
-          The AniList provider, proposed upstream to Better Auth.
+          Proposing both Better Auth plugins upstream.
         </p>
         <p className="footer__bio">dxbh builds apps and gives away the parts that hold up.</p>
         <div className="footer__row">
@@ -19,10 +19,9 @@ export function Footer() {
             <li><a href={GITHUB}>GitHub</a></li>
             <li><a href="https://ui.dxbh.dev">ui.dxbh.dev</a></li>
             <li><a href="https://skills.dxbh.dev">skills.dxbh.dev</a></li>
-            <li><a href="https://www.npmjs.com/package/better-auth-anilist">npm</a></li>
+            <li><a href="https://www.npmjs.com/package/better-auth-plunk">npm</a></li>
             <li><a href="https://github.com/dxbh0517/dxbh.dev">This site&rsquo;s source</a></li>
           </ul>
-          <p className="footer__signoff">See you next time.</p>
         </div>
       </div>
     </footer>

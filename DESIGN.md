@@ -1,6 +1,6 @@
 ---
 name: dxbh.dev
-description: Open-source work of dxbh, styled like a 90s TV broadcast in soft pastel cels.
+description: Open-source work of dxbh, with a 90s TV look in soft pastel cels.
 colors:
   paper: "oklch(26% 0.035 280)"
   paper-2: "oklch(31% 0.04 280)"
@@ -81,7 +81,7 @@ typography:
     fontWeight: 400
     lineHeight: 0.85
     letterSpacing: "0em"
-  crt-episode:
+  crt-kicker:
     fontFamily: "Dela Gothic One, Arial Black, sans-serif"
     fontSize: "clamp(1.25rem, 1vw + 0.75rem, 1.75rem)"
     fontWeight: 400
@@ -154,7 +154,7 @@ components:
 
 ## Overview
 
-Each open-source release airs as an episode of a 90s TV broadcast. The page is a TV evening: a muted dusk-indigo ground, flat pastel cel colours painted with hard edges, a CRT title card for the newest release, VCR on-screen-display readouts, and episode titles set as yellow fansub subtitles. Every word is English, and the copy makes no reference to anime. There is no Japanese text and no "episode guide" heading; the broadcast lives in the voice ("Previously on dxbh.dev", "Try this at home", "Next time on dxbh.dev", "See you next time.") and in the materials. Minimal: one idea per screen, about 80 words a screen, nothing drawn.
+A list of open-source releases with a 90s TV look: a muted dusk-indigo ground, flat pastel cel colours with hard edges, a CRT title card for the newest release, VCR-style readouts for dates and figures, and short yellow captions with a dark outline. The look is visual only. The copy is plain English and makes no reference to anime, episodes or broadcasting: no "episode", "now showing", "previously on", "next time" or "aired", and AniList appears only inside the real package name `better-auth-anilist`. Minimal: one idea per screen, about 80 words a screen, nothing drawn.
 
 Source of truth: `app/tokens.css` (tokens) and `app/site.css` (the page). Product truth: `PRODUCT.md`. Every fact lives in `app/content.ts`.
 
@@ -163,7 +163,7 @@ Source of truth: `app/tokens.css` (tokens) and `app/site.css` (the page). Produc
 - **Ground in three steps:** `paper` for the page, `paper-2` one step up for panels and rows, `paper-3` the deepest for the CRT bezel, command wells, chips and the footer.
 - **Pastel, not saturated:** every cel sits at chroma 0.1 or below and lightness 83% or above; the ground is a low-chroma indigo. Keep new colours in that range.
 - **Cel paint:** `cel-orange` is the one primary action and the title-card cel; `cel-teal` and `cel-pink` paint the origin cards and carry figures (teal). Cels are flat fills split hard; a gradient is only ever a hard stop between two cels, never a blend.
-- **Subtitle:** `subtitle` yellow with a 1px `subtitle-edge` outline, for episode titles and the "Next time" kicker only.
+- **Caption:** `subtitle` yellow with a 1px `subtitle-edge` outline, for each release's short kind ("A component registry") and the footer's "In progress" label only.
 - **The mark** keeps its own `brand-tile` and `brand-ink`.
 - Text on cels uses `cel-ink`. Measured contrast: muted on paper-2 7.6:1, cel-ink on cel-orange 8:1.
 
@@ -171,12 +171,12 @@ Source of truth: `app/tokens.css` (tokens) and `app/site.css` (the page). Produc
 
 - **Dela Gothic One** for the headline, section heads, the title card and app names: one weight, sentence case, never tracked.
 - **Zen Kaku Gothic New** for body (400), labels (500) and buttons and subtitles (700).
-- **VT323** is the VCR display: episode numerals, air dates, counts, versions, registry ids and install commands. Never a label, a head or a button.
+- **VT323** is the VCR display: release dates, counts, versions, registry ids and install commands. Never a label, a head or a button.
 - "Open-source" is kept on one line (`.nowrap`); heads use `text-wrap: balance`.
 
 ## Layout
 
-One container (1440px max, 64px gutters; 24px under 60rem, 16px under 40rem). Order: hero (headline and actions beside the CRT), "Previously on dxbh.dev" (release rows), "Try this at home" (install), "Where the parts came from" (three origin cards), footer. One section gap of 120px between sections. Release rows are a four-column grid (numeral, body, facts, links) that collapses to two columns under 60rem and one under 40rem. Origin cards go one per row under 60rem.
+One container (1440px max, 64px gutters; 24px under 60rem, 16px under 40rem). Order: hero (headline and two actions, ui.dxbh.dev and skills.dxbh.dev, beside the CRT), "Releases" (release rows), "Install one in a line", "Where the parts came from" (three origin cards), footer ("In progress"). One section gap of 120px between sections. Release rows are a four-column grid (numeral, body, facts, links) that collapses to two columns under 60rem and one under 40rem. Origin cards go one per row under 60rem.
 
 ## Elevation & Depth
 
@@ -192,9 +192,9 @@ Controls 8px, chips 6px, cards 14px, the CRT bezel 28px (18px on phones) with a 
 
 ## Components
 
-- **CRT title card:** "Now showing" and "Ep NN" in the corners, "Episode N" and the release name on the orange cel, the release's real figures on the indigo cel, the subtitle centred at the bottom. The subtitle fades in 0.5s after load (the page's one authored moment; static under reduced motion).
-- **Release row:** VT323 numeral in orange, name linked to the repo, yellow subtitle, one-line description, facts in teal (air date, counts, version), links (GitHub first, then any docs or npm).
-- **Parts:** a release that publishes several packages (better-auth-plugins) lists each as "Part N" on a `paper-3` well: the number in orange, the package name linked to npm, its version in teal, and one short line.
+- **CRT title card:** "dxbh.dev" and the release date in the corners, "Latest release" and the release name on the orange cel, the release's real figures on the indigo cel, its kind as a caption at the bottom. The subtitle fades in 0.5s after load (the page's one authored moment; static under reduced motion).
+- **Release row:** the release date in VT323 (year small, month.day large, in orange), name linked to the repo, its kind as a yellow caption, a one-line description, facts in teal (counts, version), links (GitHub first, then any docs or npm).
+- **Packages:** a release that publishes several packages (better-auth-plugins) lists each on a `paper-3` well: the package name linked to npm, its version in teal, and one short line.
 - **Read more:** a native `<details>` under each release with the fuller explanation (and each part's full description). The chevron is an inline SVG that rotates; the body fades in from `@starting-style`. Closed bodies are `display: none` so they stay out of layout. Keep the visible text of a release to its name, subtitle, one line and its parts; everything longer goes inside Read more.
 - **Install:** a tablist (arrow, Home and End keys) over a command well. Copy cross-fades its label; on clipboard failure it selects the command and says so in a live region.
 - **Origin card:** a cel head (orange, teal or pink) with the app name and host, then a line and the parts it gave, each a chip linking to its docs page, registry file or npm package.
@@ -202,9 +202,9 @@ Controls 8px, chips 6px, cards 14px, the CRT bezel 28px (18px on phones) with a 
 
 ## Do's and Don'ts
 
-- Do keep the copy free of anime references; the broadcast framing is TV, not anime.
-- Do keep every word English. Don't add Japanese text, kana or kanji, or an "episode guide" heading.
-- Do carry the broadcast in voice and material: "Previously on", "Next time on", OSD readouts, subtitles, cels.
+- Do keep the copy plain: no anime, episode or broadcast wording anywhere (episode, now showing, previously on, next time, aired, see you next time). The TV look is visual only.
+- Do keep every word English. No Japanese text, kana or kanji.
+- Do carry the look in material only: OSD readouts, captions, cels, the CRT.
 - Don't draw scenes (no CSS suns, skylines or characters); type on flat cels only.
 - Don't blend colours or add glows; cels are flat and hard-edged.
 - Don't use VT323 for labels, heads or buttons.
