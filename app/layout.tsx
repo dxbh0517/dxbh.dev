@@ -44,6 +44,7 @@ const personJsonLd = {
   sameAs: [
     "https://github.com/dxbh0517",
     "https://www.linkedin.com/in/elshazlyomar",
+    "https://moments.photos",
   ],
 };
 
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=VT323&display=swap"
         />
         <link rel="me" href="https://www.elshazly.dev/" />
+        <link rel="me" href="https://moments.photos" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
