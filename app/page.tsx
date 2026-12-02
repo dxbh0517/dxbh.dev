@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { releases, origins } from "./content";
 
 const monthDay = (iso: string) => iso.slice(5).replace("-", ".");
@@ -7,6 +8,10 @@ import { Install } from "./install";
 import { Nav } from "./nav";
 import { Footer } from "./footer";
 import { ScrollMotion } from "./scroll-motion";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   const latest = releases[0];

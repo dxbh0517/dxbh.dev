@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./site.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://dxbh.dev"),
+  metadataBase: new URL("https://www.dxbh.dev"),
   title: "dxbh",
   description:
     "Open-source React components, agent skills and Better Auth plugins, lifted from apps I run and finished properly.",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "dxbh",
     description: "Open-source parts from the apps I ship.",
-    url: "https://dxbh.dev",
+    url: "/",
     siteName: "dxbh.dev",
     type: "website",
   },
