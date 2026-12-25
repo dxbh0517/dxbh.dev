@@ -11,21 +11,12 @@ const config: NextConfig = {
     return [
       {
         // Pages and RSC payloads: 24h at the CDN edge, stale-while-revalidate for a day.
-        source: "/:path*",
+        // Next.js serves /_next/static as immutable for a year on its own.
+        source: "/((?!_next/static).*)",
         headers: [
           {
             key: "Cache-Control",
             value: "public, s-maxage=86400, stale-while-revalidate=86400",
-          },
-        ],
-      },
-      {
-        // Hashed static assets (/_next/static/*) are immutable; browser cache 24h+.
-        source: "/_next/static/:path*",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=86400, s-maxage=604800, immutable",
           },
         ],
       },
